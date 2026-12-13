@@ -2,57 +2,55 @@
 
 **FarmConnect** is a web-based agricultural marketplace designed to connect farmers directly with buyers. It aims to reduce dependence on middlemen and help farmers showcase and sell their agricultural products through an easy-to-use online platform.
 
-🔗 **GitHub Repository:** https://github.com/SurajKumarSingh111222/FarmConnect
+🔗 **GitHub Repository:** [FarmConnect](https://github.com/SurajKumarSingh111222/FarmConnect)
 
+---
 
 ## 📌 Project Overview
 
-FarmConnect provides separate experiences for farmers and buyers. Farmers can showcase available agricultural products, while buyers can browse products, view product information, add items to a shopping cart, and manage orders.
+FarmConnect provides a platform where farmers can showcase agricultural products and buyers can browse listings, view product information, add products to a shopping cart, and manage orders.
 
-The project is intended as a college web development project demonstrating the design of a farmer-to-buyer marketplace.
+This project demonstrates the design of a farmer-to-buyer online marketplace.
 
 ## ✨ Features
 
-- **Home page** to introduce the platform.
-- **About page** explaining the mission of FarmConnect.
-- **Product catalogue** with product cards, farmer details, locations, stock information, and prices.
-- **Product search and filters** for finding products by keyword, category, and availability.
-- **Price sorting** to organize products.
-- **Product details** page for individual listings.
-- **Shopping cart** with quantity controls, item removal, and an order summary.
-- **Farmer dashboard** page.
-- **Buyer dashboard** page.
-- **Orders** page.
-- **Login and registration** pages.
+- Home page introducing the platform.
+- About page explaining the mission of FarmConnect.
+- Product catalogue with product images, farmer details, locations, stock, and prices.
+- Product search and category/availability filters.
+- Product price sorting.
+- Product details page.
+- Shopping cart with quantity controls and item removal.
+- Order summary and orders page.
+- Farmer dashboard and buyer dashboard.
+- Login and registration pages.
 
-> Note: The repository's current implementation should be checked to confirm which features are connected to persistent storage or a backend. The screenshots show the frontend interface running locally.
+> The screenshots below show the frontend running locally. Backend integration and persistent data storage should be described as implemented only if they are present in the project code.
 
 ## 🖥️ Screenshots
 
-### Products Page
+### 1. Products Page
 
-Browse agricultural products, view farmer and location details, check stock and prices, and use the search/filter controls.
+Browse agricultural products and view farmer details, locations, stock availability, and prices.
 
-![FarmConnect Products Page](assets/products-page.webp)
+![FarmConnect Products Page](./assets/products-page.webp)
 
-### Shopping Cart
+### 2. Shopping Cart
 
-Review selected products, change quantities, remove items, and view the order summary.
+Review selected products, update quantities, remove items, and view the order summary.
 
-![FarmConnect Shopping Cart](assets/shopping-cart.webp)
+![FarmConnect Shopping Cart](./assets/shopping-cart.webp)
 
-### About Page
+### 3. About Page
 
-Read about the purpose and mission of the FarmConnect platform.
+Learn about the mission and purpose of the FarmConnect platform.
 
-![FarmConnect About Page](assets/about-page.webp)
+![FarmConnect About Page](./assets/about-page.webp)
 
-## 🛠️ Technologies
-
-The repository is organized as a frontend web project:
+## 🛠️ Technologies Used
 
 - **HTML5** – page structure
-- **CSS3** – styling and responsive layout
+- **CSS3** – styling and layout
 - **JavaScript** – client-side interactions
 
 ## 📂 Project Structure
@@ -60,6 +58,10 @@ The repository is organized as a frontend web project:
 ```text
 FarmConnect/
 ├── Team Imgs/
+├── assets/
+│   ├── about-page.webp
+│   ├── products-page.webp
+│   └── shopping-cart.webp
 ├── css/
 ├── js/
 ├── about.html
@@ -89,40 +91,36 @@ FarmConnect/
    cd FarmConnect
    ```
 
-3. Open `index.html` in your browser.
-
-   You can also use the **Live Server** extension in Visual Studio Code for local development.
+3. Open `index.html` in your browser, or use the **Live Server** extension in Visual Studio Code.
 
 ## 👥 Team Members & Collaborators
 
-| Name | Role |
+| **Name** | **Role** |
 |---|---|
 | **Suraj Kumar Singh** | Repository owner / Project lead |
 | **Prakash Maharana** | Collaborator |
 | **Shruti Moharana** | Collaborator |
 | **Shbhalaxmi Mishra** | Collaborator |
 
-**Please replace the two “Add collaborator name” entries with the actual team members' names.** The public repository page currently identifies Suraj Kumar Singh as the repository owner, but it does not provide enough verified information to identify the other collaborators. No names have been invented.
-
 ## 🎯 Project Objective
 
-The objective of FarmConnect is to explore how a digital marketplace can make agricultural products easier to discover and help establish a direct connection between farmers and buyers.
+The objective of FarmConnect is to make agricultural products easier to discover and support a direct digital connection between farmers and buyers.
 
 ## 🔮 Future Improvements
 
-- Connect the frontend to a Java Spring Boot backend.
+- Integrate a Java Spring Boot backend.
 - Add a MySQL database for users, products, carts, and orders.
-- Implement secure authentication and role-based access for farmers and buyers.
+- Implement secure authentication and role-based access.
 - Add product creation, editing, and inventory management.
-- Integrate order status tracking and payment processing.
-- Deploy the application so it can be accessed online.
+- Add order status tracking and payment integration.
+- Deploy the application online.
 
 ## 🤝 Contributing
 
-Contributions, suggestions, and feedback are welcome. You can fork the repository, create a feature branch, commit your changes, and open a pull request.
+Suggestions and contributions are welcome. You can fork the repository, create a feature branch, commit your changes, and open a pull request.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project useful, consider giving the repository a star!
 
 **Made with 🌱 for connecting farmers and buyers.**
