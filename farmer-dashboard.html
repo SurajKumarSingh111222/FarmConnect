@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Dashboard — FarmConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img class="brand-icon" src="Team Imgs/Icon_F.Connect-removebg.png" alt="FarmConnect logo" /> Farm<span>Connect</span></a>
+      <div class="nav-links" id="nav-links"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="dashboard" id="farmer-dashboard">
+    <div class="container">
+      <div class="dashboard-header">
+        <div>
+          <h2 id="farmer-welcome">Welcome, Farmer!</h2>
+          <p style="color:var(--text-light);">Manage your products and orders from here.</p>
+        </div>
+        <button class="btn btn-primary" id="add-product-btn">➕ Add New Product</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-products">0</div>
+          <div class="stat-label">Products Listed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-orders">0</div>
+          <div class="stat-label">Orders Received</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="stat-revenue">₹0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:16px; color:var(--primary-dark);">📦 My Products</h3>
+      <div id="farmer-products-table"></div>
+
+      <h3 style="margin: 40px 0 16px; color:var(--primary-dark);">🧾 Orders Received</h3>
+      <div id="farmer-orders-table"></div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal">
+      <button class="modal-close" id="close-modal">&times;</button>
+      <h2 id="modal-title">Add New Product</h2>
+      <form id="product-form">
+        <div class="form-group">
+          <label for="prod-name">Product Name</label>
+          <input type="text" id="prod-name" placeholder="e.g. Fresh Tomatoes" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-category">Category</label>
+          <select id="prod-category" required>
+            <option value="">— Select —</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Grains">Grains</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Spices">Spices</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="prod-price">Price (₹)</label>
+          <input type="number" id="prod-price" placeholder="Price per unit" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-quantity">Quantity Available</label>
+          <input type="number" id="prod-quantity" placeholder="e.g. 500" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-unit">Unit</label>
+          <select id="prod-unit" required>
+            <option value="kg">kg</option>
+            <option value="quintal">quintal</option>
+            <option value="dozen">dozen</option>
+            <option value="litre">litre</option>
+            <option value="piece">piece</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="prod-location">Location</label>
+          <input type="text" id="prod-location" placeholder="City, State" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-description">Description</label>
+          <textarea id="prod-description" placeholder="Describe your product..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="prod-image">Image URL (optional)</label>
+          <input type="url" id="prod-image" placeholder="https://example.com/image.jpg" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 FarmConnect. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/farmer.js"></script>
+</body>
+</html>

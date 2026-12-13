@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — FarmConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img class="brand-icon" src="Team Imgs/Icon_F.Connect-removebg.png" alt="FarmConnect logo" /> Farm<span>Connect</span></a>
+      <div class="nav-links" id="nav-links"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container" id="product-detail-container">
+      <p style="text-align:center;">Loading product details...</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 FarmConnect. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var container = document.getElementById('product-detail-container');
+      var params = new URLSearchParams(window.location.search);
+      var productId = params.get('id');
+
+      if (!productId) {
+        container.innerHTML = '<div class="empty-state"><h3>Product not found</h3><a href="products.html" class="btn btn-primary">Back to Products</a></div>';
+        return;
+      }
+
+      var products = getStore('fc_products');
+      var product = products.find(function(p) { return p.id === productId; });
+
+      if (!product) {
+        container.innerHTML = '<div class="empty-state"><h3>Product not found</h3><a href="products.html" class="btn btn-primary">Back to Products</a></div>';
+        return;
+      }
+
+      document.title = product.name + ' — FarmConnect';
+
+      container.innerHTML =
+        '<div class="product-detail-container">' +
+          '<img src="' + product.image + '" alt="' + product.name + '" class="product-detail-img" onerror="this.src=\'https://images.unsplash.com/photo-1457530378978-8bac673b8062?w=400&q=80\'" />' +
+          '<div class="product-detail-info">' +
+            '<span class="badge badge-category">' + product.category + '</span>' +
+            '<h1>' + product.name + '</h1>' +
+            '<p class="product-price">' + formatPrice(product.price) + ' / ' + product.unit + '</p>' +
+            '<p>' + product.description + '</p>' +
+            '<table class="detail-table">' +
+              '<tr><td>Farmer</td><td>👨‍🌾 ' + product.farmerName + '</td></tr>' +
+              '<tr><td>Location</td><td>📍 ' + product.location + '</td></tr>' +
+              '<tr><td>Available Stock</td><td>' + product.quantity + ' ' + product.unit + '</td></tr>' +
+              '<tr><td>Category</td><td>' + product.category + '</td></tr>' +
+            '</table>' +
+            '<div class="qty-selector">' +
+              '<label style="font-weight:600;">Quantity:</label>' +
+              '<button type="button" id="qty-minus">−</button>' +
+              '<input type="number" id="detail-qty" value="1" min="1" max="' + product.quantity + '" />' +
+              '<button type="button" id="qty-plus">+</button>' +
+            '</div>' +
+            '<div style="display:flex; gap:12px; flex-wrap:wrap;">' +
+              '<button class="btn btn-primary" id="add-cart-btn">🛒 Add to Cart</button>' +
+              '<a href="products.html" class="btn btn-outline">← Back to Products</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      var qtyInput = document.getElementById('detail-qty');
+
+      document.getElementById('qty-minus').addEventListener('click', function() {
+        var val = parseInt(qtyInput.value) || 1;
+        if (val > 1) qtyInput.value = val - 1;
+      });
+
+      document.getElementById('qty-plus').addEventListener('click', function() {
+        var val = parseInt(qtyInput.value) || 1;
+        if (val < product.quantity) qtyInput.value = val + 1;
+      });
+
+      document.getElementById('add-cart-btn').addEventListener('click', function() {
+        var user = getCurrentUser();
+        if (!user) {
+          showToast('Please login to add items to cart');
+          setTimeout(function() { window.location.href = 'login.html'; }, 1000);
+          return;
+        }
+
+        var qty = parseInt(qtyInput.value) || 1;
+        var cart = getStore('fc_cart');
+
+        var existing = cart.find(function(item) {
+          return item.productId === product.id && item.buyerId === user.id;
+        });
+
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({
+            productId: product.id,
+            buyerId: user.id,
+            name: product.name,
+            price: product.price,
+            unit: product.unit,
+            image: product.image,
+            farmerName: product.farmerName,
+            farmerId: product.farmerId,
+            qty: qty
+          });
+        }
+
+        setStore('fc_cart', cart);
+        showToast(product.name + ' (' + qty + ' ' + product.unit + ') added to cart!');
+      });
+    });
+  </script>
+</body>
+</html>

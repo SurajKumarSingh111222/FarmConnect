@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Products — FarmConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img class="brand-icon" src="Team Imgs/Icon_F.Connect-removebg.png" alt="FarmConnect logo" /> Farm<span>Connect</span></a>
+      <div class="nav-links" id="nav-links"></div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>🛒 Browse Fresh Products</h2>
+        <p>Discover farm-fresh produce from local farmers across the country</p>
+      </div>
+
+      <div class="products-header">
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 Search products, farmer, location..." />
+        <select id="filter-category" class="filter-select">
+          <option value="">All Categories</option>
+        </select>
+        <select id="filter-availability" class="filter-select">
+          <option value="">All Availability</option>
+          <option value="instock">In Stock Only</option>
+        </select>
+        <select id="sort-price" class="filter-select">
+          <option value="">Sort by Price</option>
+          <option value="low">Price: Low → High</option>
+          <option value="high">Price: High → Low</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 FarmConnect. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
